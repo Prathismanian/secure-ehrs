@@ -62,6 +62,26 @@ flowchart TD
 | 02 | Federated Learning for Smart Healthcare: A Survey | Federated Learning, Healthcare AI, Data Privacy | [Notes](./journals/federated-learning-healthcare.md) | [`federated_kaggle_heart.py`](./src/federated_kaggle_heart.py) — FedAvg on `heart.csv` (**78.60%** global vs. 78.21% local) |
 | 03 | PDHSMICK: Partial Key-Based Secure EHRs with Distributed Cloud (MI-CRYSTALS-Kyber) | Post-Quantum Cryptography, Partial Key Sharing, Distributed Cloud | [Notes](./journals/pdhsmick-kyber-ehr.md) | [`partial_key_ehr.py`](./src/partial_key_ehr.py) — PoC on `heart.csv` (**5.26 ms** encrypt, **4.96 ms** decrypt, **80.54%** in-memory ML) |
 
+## How to Run Locally (Windows PowerShell)
+
+1. **Clone the repository:**
+   ```powershell
+   git clone https://github.com/prathismanian/secure-ehrs.git
+   cd secure-ehrs
+   ```
+
+2. **Run the zero-dependency security & ML scripts (Python 3.10+ standard library only):**
+   ```powershell
+   python src/01_sha512_patient_hash.py
+   python src/partial_key_ehr.py
+   ```
+
+3. **Run the Federated Learning simulations (requires `numpy`, `pandas`, `scikit-learn`):**
+   ```powershell
+   pip install -r requirements.txt
+   python src/federated_learning_demo.py
+   python src/federated_kaggle_heart.py
+   ```
 
 
 
