@@ -43,7 +43,7 @@ My research papers on electronic Health Records data security and privacy-preser
 This repository explores how modern cryptographic and privacy-preserving techniques protect Electronic Health Records (EHRs) across their entire lifecycle—from hospital intake to distributed AI based training:
 
 ```mermaid
-flowchart LR
+flowchart TD
     A[Patient EHR Intake] -->|Paper 01: Salted SHA-512| B(Pseudonymized ID & Integrity Hash)
     B -->|Paper 03: Partial-Key Encryption| C[(Distributed Cloud Storage)]
     C -->|Cloud Key + Doctor Key| D{Authorized In-Memory Access}
@@ -51,7 +51,6 @@ flowchart LR
     D -->|Multi-Hospital Collaboration| F[Paper 02: Federated Learning FedAvg]
     F --> G[Global Heart Disease Model: 78.60%]
 ```
-
 ### Lifecycle Breakdown
 1. **Identity & Integrity at Intake (Paper 01):** Patient identifiers are pseudonymized using salted **SHA-512** (`01_sha512_patient_hash.py`) so records can be linked across visits without exposing raw patient IDs.
 2. **Zero-Trust Cloud Storage & In-Memory ML (Paper 03):** Clinical records are encrypted and protected by **split partial keys** (`03_partial_key_ehr.py`). Neither the cloud provider nor a single practitioner can unlock the data alone—records are decrypted strictly in RAM after SHA-512 tamper verification (**5.26 ms** encrypt / **4.96 ms** decrypt / **80.54%** accuracy).
