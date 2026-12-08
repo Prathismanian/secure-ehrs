@@ -48,19 +48,34 @@ In real clinical environments (e.g., EU/German hospital Trusted Research Environ
 
 \## Reading Log
 
-
-
 My research papers on electronic Health Records data security and privacy-preserving using machine learning techniques.
 
+## How It All Connects: End-to-End Clinical Data Security
+This repository explores how modern cryptographic and privacy-preserving techniques protect Electronic Health Records (EHRs) across their entire lifecycle—from hospital intake to distributed AI based training:
 
+```mermaid
+flowchart LR
+    A[Patient EHR Intake] -->|Paper 01: Salted SHA-512| B(Pseudonymized ID & Integrity Hash)
+    B -->|Paper 03: Partial-Key Encryption| C[(Distributed Cloud Storage)]
+    C -->|Cloud Key + Doctor Key| D{Authorized In-Memory Access}
+    D -->|Single Hospital Training| E[In-Memory Clinical ML: 80.54%]
+    D -->|Multi-Hospital Collaboration| F[Paper 02: Federated Learning FedAvg]
+    F --> G[Global Heart Disease Model: 78.60%]
+```
 
-| # | Paper Title | Key Topics | Notes |
+### Lifecycle Breakdown
+1. **Identity & Integrity at Intake (Paper 01):** Patient identifiers are pseudonymized using salted **SHA-512** (`01_sha512_patient_hash.py`) so records can be linked across visits without exposing raw patient IDs.
+2. **Zero-Trust Cloud Storage & In-Memory ML (Paper 03):** Clinical records are encrypted and protected by **split partial keys** (`03_partial_key_ehr.py`). Neither the cloud provider nor a single practitioner can unlock the data alone—records are decrypted strictly in RAM after SHA-512 tamper verification (**5.26 ms** encrypt / **4.96 ms** decrypt / **80.54%** accuracy).
+3. **Cross-Hospital AI Without Sharing Raw Data (Paper 02):** When multiple hospitals collaborate to improve diagnostics, **Federated Learning** (`02_federated_kaggle_heart.py`) averages only learned model weights—improving accuracy from **78.21%** (local) to **78.60%** (global) while raw patient records stay behind hospital firewalls.
 
-| :--- | :--- | :--- | :--- |
+| # | Paper Title | Key Concepts | Summary | Hands-On Code & Benchmark |
+| :--- | :--- | :--- | :--- | :--- |
+| 01 | An Efficient CH-Based Authentication and Authorization for Secure EHR Using DF-BCrypt and Hashed Access Structure | Authentication, SHA-512 Hash Tree, Elliptic Curve Cryptography | [Notes](./journals/ch-df-bcrypt-ehr.md) | [`01_sha512_patient_hash.py`](./src/01_sha512_patient_hash.py) — Salted SHA-512 patient ID pseudonymization |
 
-| 01 | An Efficient CH-Based Authentication and Authorization for Secure EHR Using DF-BCrypt and Hashed Access Structure | Authentication, SHA-512 Hash Tree, Elliptic Curve Cryptography |(./journals/01-ch-df-bcrypt-ehr.md) |
+| 02 | Federated Learning for Smart Healthcare: A Survey | Federated Learning, Healthcare AI, Data Privacy | [Notes](./journals/federated-learning-healthcare.md) | [`federated_kaggle_heart.py`](./src/federated_kaggle_heart.py) — FedAvg on `heart.csv` (**78.60%** global vs. 78.21% local) |
 
-&#x20;02 | Federated Learning for Smart Healthcare: A Survey | Federated Learning, Healthcare AI, Data Privacy | (./papers/02-federated-learning-healthcare.md) |
+| 03 | PDHSMICK: Partial Key-Based Secure EHRs with Distributed Cloud (MI-CRYSTALS-Kyber) | Post-Quantum Cryptography, Partial Key Sharing, Distributed Cloud | [Notes](./journals/pdhsmick-kyber-ehr.md) | [`partial_key_ehr.py`](./src/partial_key_ehr.py) — PoC on `heart.csv` (**5.26 ms** encrypt, **4.96 ms** decrypt, **80.54%** in-memory ML) |
+
 
 
 
