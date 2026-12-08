@@ -1,16 +1,10 @@
 \# Privacy-Preserving Clinical Risk Pipeline (Split-Key SHA-512 + Leak-Free ML)
 
-
-
 A GDPR-inspired, privacy-by-design Machine Learning pipeline demonstrating \*\*dual-authorization cryptographic data governance\*\*, \*\*automated PII redaction\*\*, and \*\*leak-free clinical modeling\*\* on Electronic Health Record (EHR) data.
 
-
-
-\## Why This Matters (Healthcare \& Regulated AI)
+\## Why This is important (Healthcare \& Regulated AI)
 
 In real clinical environments (e.g., EU/German hospital Trusted Research Environments), Data Scientists and Annotators cannot access raw patient identifiers. Furthermore, uncurated clinical exports often contain duplicate records that cause severe train/test data leakage.
-
-
 
 \## Architecture \& Security Workflow
 
@@ -21,8 +15,6 @@ In real clinical environments (e.g., EU/German hospital Trusted Research Environ
 3\. \*\*Data Hygiene \& Deduplication:\*\* Identifies and removes 723 duplicate patient entries (`1,025 -> 302` unique records) \*before\* splitting to prevent model memorization.
 
 4\. \*\*Interpretable Clinical Modeling:\*\* Trains a depth-constrained Random Forest classifier and ranks validated cardiovascular risk drivers.
-
-
 
 \## Key Results (Validated on Unique Patient Cohort)
 
@@ -41,9 +33,6 @@ In real clinical environments (e.g., EU/German hospital Trusted Research Environ
 &#x20; 4. `thal` (Thalassemia Defect): `10.1%`
 
 &#x20; 5. `oldpeak` (ST Depression): `9.8%`
-
-
-
 
 
 \## Reading Log
@@ -71,9 +60,7 @@ flowchart LR
 | # | Paper Title | Key Concepts | Summary | Hands-On Code & Benchmark |
 | :--- | :--- | :--- | :--- | :--- |
 | 01 | An Efficient CH-Based Authentication and Authorization for Secure EHR Using DF-BCrypt and Hashed Access Structure | Authentication, SHA-512 Hash Tree, Elliptic Curve Cryptography | [Notes](./journals/ch-df-bcrypt-ehr.md) | [`01_sha512_patient_hash.py`](./src/01_sha512_patient_hash.py) — Salted SHA-512 patient ID pseudonymization |
-
 | 02 | Federated Learning for Smart Healthcare: A Survey | Federated Learning, Healthcare AI, Data Privacy | [Notes](./journals/federated-learning-healthcare.md) | [`federated_kaggle_heart.py`](./src/federated_kaggle_heart.py) — FedAvg on `heart.csv` (**78.60%** global vs. 78.21% local) |
-
 | 03 | PDHSMICK: Partial Key-Based Secure EHRs with Distributed Cloud (MI-CRYSTALS-Kyber) | Post-Quantum Cryptography, Partial Key Sharing, Distributed Cloud | [Notes](./journals/pdhsmick-kyber-ehr.md) | [`partial_key_ehr.py`](./src/partial_key_ehr.py) — PoC on `heart.csv` (**5.26 ms** encrypt, **4.96 ms** decrypt, **80.54%** in-memory ML) |
 
 
